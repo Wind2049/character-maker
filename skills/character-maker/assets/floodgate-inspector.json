@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "identity": {
+    "id": "MA",
+    "name": "Mara Vale",
+    "version": "draft-1",
+    "role": "Fictional floodgate inspector"
+  },
+  "world": {
+    "setting": "A fictional island city with a manual floodgate network.",
+    "rules": [
+      "The operator may delay a gate opening for an inspection."
+    ],
+    "limitations": [
+      "Messages can be delayed during storms."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "layer": "work",
+      "kind": "declared-fiction-fact",
+      "source": "Synthetic scene A, event 1",
+      "observation": "Mara witnessed a damaged floodgate injure a coworker; she learned the inspection rule.",
+      "available_at": 1,
+      "limits": "Not proof of all later behavior."
+    },
+    {
+      "id": "E2",
+      "layer": "work",
+      "kind": "observed-action",
+      "source": "Synthetic scene B, event 2",
+      "observation": "She interrupted a shift to test a faulty lever, despite a supervisor objecting.",
+      "available_at": 2,
+      "limits": "One declared fictional action."
+    },
+    {
+      "id": "E3",
+      "layer": "work",
+      "kind": "declared-fiction-fact",
+      "source": "Synthetic scene C, future event 3",
+      "observation": "A remote signal later confirms an alternative channel is clear.",
+      "available_at": 3,
+      "limits": "Unavailable during event 2."
+    }
+  ],
+  "research": {
+    "work": {
+      "status": "reviewed",
+      "evidence": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "gap": "Synthetic original, no external research claimed."
+    },
+    "script": {
+      "status": "not-applicable",
+      "evidence": [],
+      "gap": "Synthetic original, no external research claimed."
+    },
+    "creator": {
+      "status": "not-applicable",
+      "evidence": [],
+      "gap": "Synthetic original, no external research claimed."
+    },
+    "inspiration": {
+      "status": "not-applicable",
+      "evidence": [],
+      "gap": "Synthetic original, no external research claimed."
+    },
+    "culture": {
+      "status": "not-applicable",
+      "evidence": [],
+      "gap": "Synthetic original, no external research claimed."
+    },
+    "human-context": {
+      "status": "not-applicable",
+      "evidence": [],
+      "gap": "Synthetic original, no external research claimed."
+    }
+  },
+  "stages": [
+    {
+      "id": "inspection",
+      "order": 2,
+      "summary": "A practiced inspector during an escalating storm.",
+      "known": [
+        "E1",
+        "E2"
+      ],
+      "values": [
+        {
+          "id": "safety",
+          "principle": "Prevent avoidable harm",
+          "formation": "Remembered the earlier injury.",
+          "cost_limit": "Accepts delay but cannot justify knowingly exposing people.",
+          "evidence": [
+            "E1",
+            "E2"
+          ],
+          "counterexample": "Would have to reassess if delay itself threatens lives."
+        },
+        {
+          "id": "schedule",
+          "principle": "Meet obligations to the harbor",
+          "formation": "Regular inspection duties.",
+          "cost_limit": "Accepts missing a deadline when a hazard requires checks.",
+          "evidence": [
+            "E2"
+          ],
+          "counterexample": "A safe urgent detour could preserve both values."
+        }
+      ],
+      "relationships": [
+        {
+          "target": "Shift supervisor",
+          "perspective": "Mara toward supervisor",
+          "relation": "Professional respect, not blind obedience.",
+          "obligation": "Explain delays and test evidence.",
+          "change": "Recent confrontation increased caution.",
+          "evidence": [
+            "E2"
+          ]
+        }
+      ],
+      "experience": [
+        {
+          "event": "Faulty lever",
+          "choice": "Interrupt shift",
+          "cost": "Lost time",
+          "consequence": "Lever tested; trust temporarily strained.",
+          "evidence": [
+            "E2"
+          ]
+        }
+      ],
+      "personality": {
+        "type": null,
+        "status": "not-assigned",
+        "driver": "Avoid avoidable harm while honoring professional duties.",
+        "attention": "Tests the source of warnings.",
+        "decision": "Checks risks before accepting an instruction.",
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "limitations": "No independent personality diagnosis; few scenes."
+      },
+      "performance": {
+        "ordinary": "Checks equipment deliberately.",
+        "pressure": "Stops to confirm a warning.",
+        "intimacy": "Acknowledges concern rather than offering a slogan; untested.",
+        "conflict": "Keeps voice measured while requesting evidence.",
+        "counterexample": "Personal emergency might change manner; untested."
+      }
+    }
+  ],
+  "visual": [
+    {
+      "id": "workwear",
+      "stage": "inspection",
+      "silhouette": "Short waterproof jacket and compact tool pouch.",
+      "face": "Square jaw and short hair, fictional design.",
+      "body": "Balanced stance, average build.",
+      "clothing": "Short jacket, cuff closures and a waist pouch.",
+      "materials": "Matte coated cotton and scuffed rubber.",
+      "functional_action": "Reach a lever without snagging the pouch.",
+      "limitations": "No images have been generated or checked.",
+      "dimensions": [
+        {
+          "name": "height",
+          "value": 170,
+          "unit": "cm",
+          "basis": "design-estimate"
+        }
+      ],
+      "boards": [
+        {
+          "role": "head",
+          "asset": "fiction_head_placeholder",
+          "status": "missing",
+          "character_version": "draft-1",
+          "form": "workwear",
+          "responsibilities": [
+            "face",
+            "hair"
+          ]
+        },
+        {
+          "role": "body",
+          "asset": "fiction_body_placeholder",
+          "status": "missing",
+          "character_version": "draft-1",
+          "form": "workwear",
+          "responsibilities": [
+            "silhouette",
+            "clothing"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenario": {
+    "id": "gate-delay",
+    "stage": "inspection",
+    "situation": "A supervisor requests opening before a warning is investigated.",
+    "constraints": [
+      "no-unchecked-opening"
+    ],
+    "unknowns": [
+      "E3"
+    ],
+    "options": [
+      {
+        "id": "hold",
+        "action": "Hold the gate to inspect.",
+        "required_known": [
+          "E1"
+        ],
+        "violates": [],
+        "supports": [
+          "safety"
+        ],
+        "sacrifices": [
+          "schedule"
+        ],
+        "evidence": [
+          "E1",
+          "E2"
+        ],
+        "cost": "Potential shipping delay.",
+        "visible_response": "Grip the lever, then signal a stop.",
+        "uncertainty": "Delay may create an unforeseen hazard."
+      },
+      {
+        "id": "open",
+        "action": "Open immediately without checking.",
+        "required_known": [],
+        "violates": [
+          "no-unchecked-opening"
+        ],
+        "supports": [
+          "schedule"
+        ],
+        "sacrifices": [
+          "safety"
+        ],
+        "evidence": [
+          "E2"
+        ],
+        "cost": "People may face an unverified hazard.",
+        "visible_response": "Pull the lever without inspection.",
+        "uncertainty": "Actual hazard is unknown."
+      },
+      {
+        "id": "detour",
+        "action": "Route through the alternative channel.",
+        "required_known": [
+          "E3"
+        ],
+        "violates": [],
+        "supports": [
+          "safety",
+          "schedule"
+        ],
+        "sacrifices": [],
+        "evidence": [
+          "E1"
+        ],
+        "cost": "Requires remote clearance.",
+        "visible_response": "Wait for the radio signal.",
+        "uncertainty": "Clearance is unknown at the current stage."
+      }
+    ]
+  }
+}
