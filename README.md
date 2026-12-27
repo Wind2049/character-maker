@@ -52,7 +52,7 @@ A companion visual-board workflow can use high-information head references for f
 
 ## Quick start
 
-Python 3.9+, standard library only. From the repository root:
+Python 3.10+, standard library only. From the repository root:
 
 ```sh
 python3 skills/character-maker/scripts/character_maker.py validate skills/character-maker/assets/floodgate-inspector.json
