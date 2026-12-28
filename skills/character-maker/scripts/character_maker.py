@@ -66,7 +66,7 @@ KINDS = {"declared-fiction-fact", "observed-action", "character-claim", "interpr
 BOARD_ROLES = {"head", "body", "main-art"}
 VISUAL_REFERENCE_POLICY = {
     "head": "High-information head references establish facial identity.",
-    "body": "Full-body front and side views may suppress only internal facial detail, preserving head silhouette, proportions, body and costume.",
+    "body": "Only the combined board's lower full-body row front and both true side views mask the head interior, preserving head silhouette, proportions, body and costume. Independent head-only and body-only reference boards and the combined upper head row are never masked.",
     "rear_view": "Full-body rear view remains completely unmasked: preserve head and hair silhouette, full hair length, hair-bundle endpoints on the body, and back contour.",
     "boundary": "Optional companion-board design guidance; assets and model compliance are not verified by this tool."
 }
