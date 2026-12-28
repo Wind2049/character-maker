@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 ROOT=Path(__file__).resolve().parents[1]
 SKILL=ROOT/'skills'/'character-maker'
@@ -105,4 +106,15 @@ class TestMaker(unittest.TestCase):
         self.assertEqual(json.loads(ok.stdout)['status'],'structured_draft_requires_human_review')
         no=run('card',BAD);self.assertEqual(no.returncode,2);self.assertEqual(no.stdout,'')
         self.assertIn('future',no.stderr)
+    def test_cli_excessive_json_nesting_returns_contract_error(self):
+        with tempfile.TemporaryDirectory() as td:
+            brief = Path(td) / 'too-deep.json'
+            brief.write_text('[' * 200000 + ']' * 200000)
+            for mode in ('validate', 'card', 'evaluate', 'markdown'):
+                with self.subTest(mode=mode):
+                    run=subprocess.run([sys.executable,str(SCRIPT),mode,str(brief)],capture_output=True,text=True)
+                    self.assertEqual(run.returncode,2)
+                    self.assertEqual(run.stdout,'')
+                    self.assertIn('Invalid contract:',run.stderr)
+                    self.assertNotIn('Traceback',run.stderr)
 if __name__=='__main__': unittest.main()
