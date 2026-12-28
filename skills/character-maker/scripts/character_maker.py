@@ -286,7 +286,7 @@ def main(argv=None):
         else:
             print(json.dumps(compile_card(data) if args.command=="card" else evaluate(data),
                              ensure_ascii=False,indent=2,allow_nan=False))
-    except (OSError,ValueError,TypeError,KeyError) as e:
+    except (OSError,ValueError,TypeError,KeyError,RecursionError) as e:
         print("Invalid contract:",e,file=sys.stderr)
         return 2
     return 0
