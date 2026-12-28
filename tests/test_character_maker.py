@@ -68,6 +68,30 @@ class TestMaker(unittest.TestCase):
         p=m.compile_card(self.d)["visual_reference_policy"]
         self.assertIn("completely unmasked",p["rear_view"])
         self.assertIn("hair-bundle endpoints",p["rear_view"])
+    def test_mask_scope_in_card_and_markdown_cli(self):
+        for mode in ("card", "markdown"):
+            proc=subprocess.run([sys.executable,str(SCRIPT),mode,str(EX)],capture_output=True,text=True)
+            self.assertEqual(proc.returncode,0)
+            self.assertEqual(proc.stderr,"")
+            if mode=="card":
+                card=json.loads(proc.stdout)
+                policy=card["visual_reference_policy"]
+                self.assertEqual(card["visual"][0]["image_status"],"metadata_only_not_verified")
+                self.assertEqual(set(policy),{"head","body","rear_view","boundary"})
+                body=policy["body"]
+                rear=policy["rear_view"]
+            else:
+                body=proc.stdout
+                rear=proc.stdout
+            self.assertIn("Only the combined board's lower full-body row front and both true side views mask the head interior",body)
+            self.assertIn("Independent head-only and body-only reference boards and the combined upper head row are never masked",body)
+            self.assertIn("completely unmasked",rear)
+            self.assertIn("hair-bundle endpoints",rear)
+    def test_mask_scope_in_public_docs(self):
+        for path in (ROOT/"README.md",SKILL/"SKILL.md",SKILL/"references"/"contract.md"):
+            text=path.read_text()
+            self.assertIn("combined board's lower full-body",text)
+            self.assertIn("Independent head-only and body-only reference boards and the combined upper head row are never masked",text)
     def test_markdown_card(self):
         out=m.markdown_card(self.d)
         self.assertIn("## Visual forms and reference board metadata",out)
