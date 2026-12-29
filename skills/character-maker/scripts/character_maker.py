@@ -228,7 +228,7 @@ def markdown_card(data):
          "## World",clean(card["world"]["setting"]),item("Rules",ids(card["world"]["rules"])),
          item("Limits",ids(card["world"]["limitations"]))]
     for st in card["stages"]:
-        out += ["","## Stage: "+clean(st["id"]),clean(st["summary"]),item("Known evidence",ids(st["known"])),
+        out += ["","## Stage: "+clean(st["id"]),clean(st["summary"]),item("Story order",st["order"]),item("Known evidence",ids(st["known"])),
                 "### Values in declared priority order"]
         for v in st["values"]:
             out += [item(v["id"],v["principle"]),item("Formation",v["formation"]),item("Cost limit",v["cost_limit"]),
@@ -266,7 +266,8 @@ def markdown_card(data):
                 item("Visible response",o["visible_response"]),item("Uncertainty",o["uncertainty"]),item("Evidence",ids(o["evidence"]))]
     out += ["","## Evidence and research coverage"]
     for e in card["evidence"]:
-        out += [item(e["id"],e["source"]+" / "+e["kind"]+" / "+e["observation"]+" / "+e["limits"])]
+        out += [item(e["id"],e["source"]+" / "+e["kind"]+" / Layer: "+e["layer"]+
+                     " / Available at story order: "+str(e["available_at"])+" / "+e["observation"]+" / "+e["limits"])]
     for layer,r in card["research"].items():
         out += [item(layer,r["status"]+" / "+ids(r["evidence"])+" / "+r["gap"])]
     return "\n".join(out)+"\n"

@@ -100,6 +100,44 @@ class TestMaker(unittest.TestCase):
         self.assertIn("missing; metadata only",out)
         self.assertNotIn("![",out)
         self.assertIn("completely unmasked",out)
+    def test_markdown_chronology_visible(self):
+        before=m.markdown_card(self.d)
+        self.assertIn("## Stage: inspection\n",before)
+        self.assertIn("- **Story order:** 2\n",before)
+        self.assertIn("Layer: work / Available at story order: 1 /",before)
+        changed=copy.deepcopy(self.d)
+        changed["evidence"][0]["available_at"]=2
+        after=m.markdown_card(changed)
+        self.assertIn("Layer: work / Available at story order: 2 /",after)
+        self.assertNotEqual(before,after)
+        changed=copy.deepcopy(self.d)
+        changed["evidence"][2]["available_at"]=100
+        self.assertIn("Layer: work / Available at story order: 100 /",m.markdown_card(changed))
+        changed=copy.deepcopy(self.d)
+        changed["stages"][0]["order"]=4
+        self.assertIn("- **Story order:** 4\n",m.markdown_card(changed))
+        changed=copy.deepcopy(self.d)
+        changed["evidence"][0]["available_at"]=0
+        self.assertIn("Layer: work / Available at story order: 0 /",m.markdown_card(changed))
+
+    def test_markdown_evidence_layer_unlinked(self):
+        # A declared evidence record need not appear in a research coverage list.
+        # Keep both source layers limited and unlinked so the row itself carries provenance.
+        evidence=copy.deepcopy(self.d["evidence"][2])
+        evidence.update(id="E4",layer="script")
+        self.d["evidence"].append(evidence)
+        for layer in ("script","creator"):
+            self.d["research"][layer].update(status="limited",gap="Coverage pending.")
+        before=m.markdown_card(self.d)
+        row=next(line for line in before.splitlines() if line.startswith("- **E4:**"))
+        self.assertIn("Layer: script / Available at story order: 3 /",row)
+        changed=copy.deepcopy(self.d)
+        changed["evidence"][-1]["layer"]="creator"
+        after=m.markdown_card(changed)
+        row=next(line for line in after.splitlines() if line.startswith("- **E4:**"))
+        self.assertIn("Layer: creator / Available at story order: 3 /",row)
+        self.assertNotEqual(before,after)
+
     def test_cli(self):
         run=lambda mode,f: subprocess.run([sys.executable,str(SCRIPT),mode,str(f)],capture_output=True,text=True)
         ok=run('card',EX);self.assertEqual(ok.returncode,0)
